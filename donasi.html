@@ -411,8 +411,10 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
   if(first){const el=$(first);el.scrollIntoView({behavior:'smooth',block:'center'});(el.querySelector('input,button')||el).focus({preventScroll:true});toast('Lengkapi data yang ditandai');return}
   const data={program:'aiman-aisha',nominal:amount(),metode:document.querySelector('[name=pay]:checked').value,nama:$('name').value.trim(),hambaAllah:$('anon').checked,hp:'62'+$('phone').value.replace(/\D/g,''),email:$('email').value.trim(),doa:$('doa').value.trim()};
   console.log('Data donasi',data);
-  // TODO: kirim ke backend / payment gateway. Demo: data dibawa lewat URL ke langkah 2
-  location.href='pembayaran.html?'+new URLSearchParams({nominal:data.nominal,metode:data.metode,nama:data.nama,anon:data.hambaAllah?1:0,hp:data.hp});
+  // TODO: kirim ke backend / payment gateway. Demo: langsung ke halaman Donasi Berhasil
+  const now=new Date(),pad=n=>String(n).padStart(2,'0');
+  const inv=`INV-${String(now.getFullYear()).slice(2)}${pad(now.getMonth()+1)}${pad(now.getDate())}${String(now.getTime()).slice(-8)}`;
+  location.href='berhasil.html?'+new URLSearchParams({nominal:data.nominal,inv,nama:data.hambaAllah?'Hamba Allah':data.nama,metode:data.metode});
 });
 // Nominal dari halaman campaign (?nominal=50000)
 const qs=new URLSearchParams(location.search),q=+qs.get('nominal');if(q)setAmt(q);
