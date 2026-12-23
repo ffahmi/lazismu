@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs><linearGradient id="wool" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF0D9"/><stop offset="1" stop-color="#F6C99D"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFB34F"/><stop offset="1" stop-color="#E96B13"/></linearGradient></defs>
+<path d="M63 79c-20-23 5-51 28-39 9-24 43-25 53-3 25-12 48 12 38 34 24 15 17 46-7 52 7 28-22 48-44 33-19 20-51 12-57-12-29 0-43-31-21-48Z" fill="url(#wool)"/>
+<path d="M63 92 37 78c-15-8-27 11-17 23l22 23c10 9 23-1 21-13Z" fill="#F28A25"/>
+<path d="m188 92 27-14c15-8 27 11 17 23l-22 23c-10 9-23-1-22-13Z" fill="#F28A25"/>
+<path d="M83 100c0-21 17-36 45-36s45 15 45 36v43c0 27-20 46-45 46s-45-19-45-46Z" fill="url(#face)"/>
+<circle cx="108" cy="120" r="5" fill="#FFF8EB"/><circle cx="149" cy="120" r="5" fill="#FFF8EB"/>
+<path d="M117 145q11 10 22 0" fill="none" stroke="#9C4B20" stroke-width="5" stroke-linecap="round"/>
+<path d="M210 28v18m-9-9h18M231 63v21m-10-10h20" stroke="#F58B20" stroke-width="9" stroke-linecap="round"/>
+</svg>

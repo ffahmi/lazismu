@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260">
+<rect x="10" y="8" width="185" height="240" rx="18" fill="#fff" stroke="#e5e5e5"/>
+<svg x="55" y="28" width="95" height="130" viewBox="0 0 256 256">
+<defs>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFB34F"/><stop offset="1" stop-color="#F07816"/></linearGradient>
+ <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE49A"/><stop offset="1" stop-color="#F6A52D"/></linearGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78D77D"/><stop offset="1" stop-color="#39B96B"/></linearGradient>
+</defs>
+<path d="M100 18C70 14 49 32 50 62c1 28 19 49 47 61 14-22 25-45 18-69-4-16-9-27-15-36Z" fill="url(#leaf)"/>
+<path d="M105 58v66" stroke="#279C58" stroke-width="10" stroke-linecap="round"/>
+<path d="M70 118c0-23 18-37 45-37s45 14 45 37" fill="none" stroke="#D95F0A" stroke-width="13" stroke-linecap="round"/>
+<path d="M56 119h118l17 23 6 50c2 32-19 49-50 49H83c-32 0-53-17-50-49l6-50Z" fill="url(#orange)"/>
+<path d="M89 172c0-14 11-25 25-25 9 0 17 5 22 13 5-8 13-13 22-13 14 0 25 11 25 25 0 21-47 49-47 49s-47-28-47-49Z" fill="#FFFDF8"/>
+<ellipse cx="48" cy="177" rx="35" ry="14" fill="#F9D56E" stroke="#E98719" stroke-width="6"/>
+<path d="M13 177v28c0 9 16 16 35 16s35-7 35-16v-28" fill="url(#coin)" stroke="#E98719" stroke-width="5"/>
+<path d="M13 205c0 9 16 16 35 16s35-7 35-16" fill="none" stroke="#E98719" stroke-width="5"/>
+<path d="M211 24v23m-11-11h23M227 69v27m-13-13h27" stroke="#F58B20" stroke-width="9" stroke-linecap="round"/>
+</svg>
+<text x="102" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#17202a">Zakat</text>
+<rect x="210" y="8" width="185" height="240" rx="18" fill="#fff" stroke="#e5e5e5"/>
+<svg x="255" y="28" width="95" height="130" viewBox="0 0 256 256">
+<defs><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE0C2"/><stop offset="1" stop-color="#F4B98D"/></linearGradient><linearGradient id="heart" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF9B42"/><stop offset="1" stop-color="#F15B24"/></linearGradient></defs>
+<path d="M30 169c14-10 28-18 45-20l46-5c12-1 19 5 18 13-1 7-8 10-17 11l-25 4 60-22c12-4 20 0 22 7 2 7-3 13-12 17l-71 32c-24 11-49 10-71-2l-16-9Z" fill="url(#skin)"/>
+<path d="M25 194c28 18 51 22 83 12l66-28c-8 24-35 42-68 49H46Z" fill="#F28A25"/>
+<path d="M151 61c-17-18-45-6-43 16 1 19 31 39 43 47 12-8 42-28 43-47 2-22-26-34-43-16Z" fill="url(#heart)"/>
+<path d="M71 133c18-12 39-17 57-13" fill="none" stroke="#E69B72" stroke-width="6" stroke-linecap="round"/>
+<path d="M34 82v16m-8-8h16M75 48v14m-7-7h14" stroke="#F58B20" stroke-width="8" stroke-linecap="round"/>
+</svg>
+<text x="302" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#17202a">Infak/Sedekah</text>
+<rect x="410" y="8" width="185" height="240" rx="18" fill="#fff" stroke="#e5e5e5"/>
+<svg x="455" y="28" width="95" height="130" viewBox="0 0 256 256">
+<defs><linearGradient id="meg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFB34F"/><stop offset="1" stop-color="#E96B13"/></linearGradient></defs>
+<path d="M51 105 164 69c12-4 23 5 24 17l8 72c1 12-9 21-21 18l-118-30c-15-4-20-36-6-41Z" fill="url(#meg)"/>
+<path d="m65 104 83-27 12 90-89-23Z" fill="#FFE0C5"/>
+<path d="m84 147 15 46c3 9 13 13 22 9l7-4c8-4 10-12 6-20l-12-24Z" fill="#E96B13"/>
+<path d="m202 65 16-17m-9 48 24-7m-20 42 20 7" stroke="#F58B20" stroke-width="12" stroke-linecap="round"/>
+</svg>
+<text x="502" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#17202a">Galang Dana</text>
+<rect x="610" y="8" width="185" height="240" rx="18" fill="#fff" stroke="#e5e5e5"/>
+<svg x="655" y="28" width="95" height="130" viewBox="0 0 256 256">
+<defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE2C4"/><stop offset="1" stop-color="#F6B77E"/></linearGradient></defs>
+<path d="M62 27h91l43 43v127c0 17-11 28-28 28H62c-17 0-28-11-28-28V55c0-17 11-28 28-28Z" fill="url(#paper)"/>
+<path d="M153 27v31c0 8 5 12 13 12h30Z" fill="#ED7B1B"/>
+<path d="M69 105h91M69 133h91M69 161h73" stroke="#EB852F" stroke-width="10" stroke-linecap="round"/>
+</svg>
+<text x="702" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#17202a">Fidyah</text>
+<rect x="810" y="8" width="185" height="240" rx="18" fill="#fff" stroke="#e5e5e5"/>
+<svg x="855" y="28" width="95" height="130" viewBox="0 0 256 256">
+<defs><linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFB34F"/><stop offset="1" stop-color="#E96D12"/></linearGradient></defs>
+<rect x="39" y="22" width="178" height="212" rx="37" fill="url(#body)"/>
+<rect x="58" y="42" width="140" height="39" rx="18" fill="#FFE1C0"/>
+<g fill="#FFD19B"><rect x="59" y="99" width="37" height="36" rx="12"/><rect x="110" y="99" width="37" height="36" rx="12"/><rect x="161" y="99" width="37" height="36" rx="12"/><rect x="59" y="148" width="37" height="36" rx="12"/><rect x="110" y="148" width="37" height="36" rx="12"/><rect x="161" y="148" width="37" height="36" rx="12"/></g>
+</svg>
+<text x="902" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#17202a">Kalkulator Zakat</text>
+<rect x="1010" y="8" width="185" height="240" rx="18" fill="#fff" stroke="#e5e5e5"/>
+<svg x="1055" y="28" width="95" height="130" viewBox="0 0 256 256">
+<defs><linearGradient id="wool" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF0D9"/><stop offset="1" stop-color="#F6C99D"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFB34F"/><stop offset="1" stop-color="#E96B13"/></linearGradient></defs>
+<path d="M63 79c-20-23 5-51 28-39 9-24 43-25 53-3 25-12 48 12 38 34 24 15 17 46-7 52 7 28-22 48-44 33-19 20-51 12-57-12-29 0-43-31-21-48Z" fill="url(#wool)"/>
+<path d="M63 92 37 78c-15-8-27 11-17 23l22 23c10 9 23-1 21-13Z" fill="#F28A25"/>
+<path d="m188 92 27-14c15-8 27 11 17 23l-22 23c-10 9-23-1-22-13Z" fill="#F28A25"/>
+<path d="M83 100c0-21 17-36 45-36s45 15 45 36v43c0 27-20 46-45 46s-45-19-45-46Z" fill="url(#face)"/>
+<circle cx="108" cy="120" r="5" fill="#FFF8EB"/><circle cx="149" cy="120" r="5" fill="#FFF8EB"/>
+<path d="M117 145q11 10 22 0" fill="none" stroke="#9C4B20" stroke-width="5" stroke-linecap="round"/>
+<path d="M210 28v18m-9-9h18M231 63v21m-10-10h20" stroke="#F58B20" stroke-width="9" stroke-linecap="round"/>
+</svg>
+<text x="1102" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#17202a">Qurban</text>
+</svg>

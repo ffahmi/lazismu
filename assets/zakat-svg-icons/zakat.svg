@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFB34F"/><stop offset="1" stop-color="#F07816"/></linearGradient>
+ <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE49A"/><stop offset="1" stop-color="#F6A52D"/></linearGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78D77D"/><stop offset="1" stop-color="#39B96B"/></linearGradient>
+</defs>
+<path d="M100 18C70 14 49 32 50 62c1 28 19 49 47 61 14-22 25-45 18-69-4-16-9-27-15-36Z" fill="url(#leaf)"/>
+<path d="M105 58v66" stroke="#279C58" stroke-width="10" stroke-linecap="round"/>
+<path d="M70 118c0-23 18-37 45-37s45 14 45 37" fill="none" stroke="#D95F0A" stroke-width="13" stroke-linecap="round"/>
+<path d="M56 119h118l17 23 6 50c2 32-19 49-50 49H83c-32 0-53-17-50-49l6-50Z" fill="url(#orange)"/>
+<path d="M89 172c0-14 11-25 25-25 9 0 17 5 22 13 5-8 13-13 22-13 14 0 25 11 25 25 0 21-47 49-47 49s-47-28-47-49Z" fill="#FFFDF8"/>
+<ellipse cx="48" cy="177" rx="35" ry="14" fill="#F9D56E" stroke="#E98719" stroke-width="6"/>
+<path d="M13 177v28c0 9 16 16 35 16s35-7 35-16v-28" fill="url(#coin)" stroke="#E98719" stroke-width="5"/>
+<path d="M13 205c0 9 16 16 35 16s35-7 35-16" fill="none" stroke="#E98719" stroke-width="5"/>
+<path d="M211 24v23m-11-11h23M227 69v27m-13-13h27" stroke="#F58B20" stroke-width="9" stroke-linecap="round"/>
+</svg>
