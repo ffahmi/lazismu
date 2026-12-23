@@ -583,6 +583,26 @@ section,form{scroll-margin-top:100px}
   .zk-type{flex:none;white-space:nowrap;min-height:40px;padding:9px 14px;border-radius:999px;scroll-snap-align:start}
   .zk-panel{padding:16px}
 }
+
+/* ---------- Kartu kategori ---------- */
+.kc-section{padding-top:16px}
+.kc-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.kc{position:relative;display:flex;align-items:flex-end;min-height:92px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;font-weight:700;color:var(--ink);text-align:left;line-height:1.25;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.kc-ic{position:absolute;top:12px;right:12px;width:26px;height:26px;color:var(--orange);transition:transform .2s}
+.kc:hover{background:#FFFAF5;border-color:#F8C08F;transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.kc:hover .kc-ic{transform:scale(1.08)}
+@media (max-width:960px){
+  .kc-list{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:150px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -24px;padding:2px 24px 6px;scroll-padding-inline:24px}
+  .kc-list::-webkit-scrollbar{display:none}
+  .kc{scroll-snap-align:start}
+}
+@media (max-width:640px){
+  .kc-section{padding-top:12px}
+  .kc-list{grid-auto-columns:132px;gap:10px}
+  .kc{min-height:84px;font-size:14px}
+  .kc-ic{width:24px;height:24px}
+}
+@media (max-width:560px){.kc-list{margin:0 -16px;padding:2px 16px 6px;scroll-padding-inline:16px}}
 </style>
 </head>
 <body>
@@ -711,6 +731,20 @@ section,form{scroll-margin-top:100px}
           </div>
         </form>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KATEGORI (KARTU) ================= -->
+<section class="kc-section" aria-label="Kategori">
+  <div class="container">
+    <div class="kc-list">
+        <a href="#curated" class="kc">Zakat<svg class="kc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="11" rx="2"/><circle cx="12" cy="10.5" r="2.5"/><path d="M6.5 8.5v4M17.5 8.5v4M5 19h14"/></svg></a>
+        <a href="#curated" class="kc">Infak/Sedekah<svg class="kc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.6l8.8-8.6a5.2 5.2 0 0 0 0-7.4z"/></svg></a>
+        <a href="campaign.html" class="kc">Galang Dana<svg class="kc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l8 5V4L6 9H4a1 1 0 0 0-1 1z"/><path d="m6 15 1.5 5H10l-1-5"/><path d="M18 8.5a5 5 0 0 1 0 7"/></svg></a>
+        <a href="#program" class="kc">Fidyah<svg class="kc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></a>
+        <button type="button" class="kc" data-zakat-calc>Kalkulator Zakat<svg class="kc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3.5" rx=".5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></button>
+        <a href="#curated" class="kc">Qurban<svg class="kc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 9.2a2.4 2.4 0 0 1 4-1.2 2.4 2.4 0 0 1 4.1.9 2.4 2.4 0 0 1 1.4 4.3 2.4 2.4 0 0 1-2.6 2.6h-5.3a2.4 2.4 0 0 1-2-3.6"/><path d="M8.8 9.4 6.3 9a1.9 1.9 0 0 0-2 2.4l.4 1.5a1.6 1.6 0 0 0 2.2 1l1.9-.9"/><path d="M6.4 9C5.6 7.5 6.6 6 8.3 6.4"/><path d="M11 15.8V19.5M15.5 15.8V19.5"/><path d="M5.6 11.3h.01"/></svg></a>
     </div>
   </div>
 </section>
@@ -1038,6 +1072,7 @@ document.getElementById('waFab').href=`https://wa.me/${WA_NUMBER}?text=${encodeU
   const set=o=>{document.body.classList.toggle('qd-open',o);fab.setAttribute('aria-expanded',o);fab.querySelector('span').textContent=o?'Tutup':'Hitung Zakat';if(o)setTimeout(()=>document.querySelector('#zkFields input')?.focus({preventScroll:true}),260)};
   fab.onclick=()=>set(!document.body.classList.contains('qd-open'));
   document.getElementById('mnavDonate').onclick=()=>set(!document.body.classList.contains('qd-open'));
+  document.querySelectorAll('[data-zakat-calc]').forEach(b=>b.addEventListener('click',()=>set(true)));
   bd.onclick=()=>set(false);document.getElementById('qdClose').onclick=()=>set(false);
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
   document.querySelectorAll('a[href="donasi.html"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();set(true)}));
