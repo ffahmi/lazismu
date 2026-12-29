@@ -441,7 +441,6 @@ section,form{scroll-margin-top:100px}
 .quick-section{padding-top:28px}
 .qs-box{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px}
 .qs-title{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
-.qs-cat-list{display:flex;flex-wrap:wrap;gap:12px}
 .qs-cat{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:600;transition:background .2s,border-color .2s,transform .2s}
 .qs-cat img{width:28px;height:28px;transition:transform .2s}
 .qs-cat:hover{background:var(--orange-50);border-color:#F8C08F;transform:translateY(-2px)}
@@ -464,8 +463,6 @@ section,form{scroll-margin-top:100px}
 @media (max-width:640px){
   .quick-section{padding-top:20px}
   .qs-box{padding:14px;border-radius:14px}
-  .qs-cat-list{gap:8px}
-  .qs-cat{flex:1;flex-direction:column;justify-content:center;gap:4px;padding:10px 4px;font-size:12px;text-align:center}
   .qs-prog img{width:96px}
   .qs-prog strong{font-size:16px}
   .qs-row{flex-wrap:wrap}
@@ -537,24 +534,17 @@ section,form{scroll-margin-top:100px}
 }
 
 /* ---------- Kartu kategori ---------- */
-.kc-section{padding-top:16px}
-.kc-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.kc{position:relative;display:flex;align-items:flex-end;min-height:92px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;font-weight:700;color:var(--ink);text-align:left;line-height:1.25;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.qs-cats{display:flex;flex-direction:column}
+.kc-list{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr auto;gap:10px}
+.kc{position:relative;display:flex;align-items:flex-end;min-height:76px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px;font-weight:700;color:var(--ink);text-align:left;line-height:1.25;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
 .kc-ic{position:absolute;top:10px;right:10px;width:34px;height:34px;transition:transform .2s}
 .kc:hover{background:#FFFAF5;border-color:#F8C08F;transform:translateY(-2px);box-shadow:var(--shadow-sm)}
 .kc:hover .kc-ic{transform:scale(1.08)}
-@media (max-width:960px){
-  .kc-list{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:150px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -24px;padding:2px 24px 6px;scroll-padding-inline:24px}
-  .kc-list::-webkit-scrollbar{display:none}
-  .kc{scroll-snap-align:start}
-}
+.kc-list .qs-cat{grid-column:1/-1;font-weight:700}
 @media (max-width:640px){
-  .kc-section{padding-top:12px}
-  .kc-list{grid-auto-columns:132px;gap:10px}
-  .kc{min-height:84px;font-size:14px}
+  .kc-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
   .kc-ic{width:30px;height:30px}
 }
-@media (max-width:560px){.kc-list{margin:0 -16px;padding:2px 16px 6px;scroll-padding-inline:16px}}
 </style>
 </head>
 <body>
@@ -663,9 +653,13 @@ section,form{scroll-margin-top:100px}
     <div class="qs-box">
       <div class="qs-cats">
         <h2 class="qs-title">Kategori Pilihan</h2>
-        <div class="qs-cat-list">
-          <a href="#curated" class="qs-cat"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiYWciIHgxPSI1MiIgeTE9IjQzIiB4Mj0iOTEiIHkyPSIxMDQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjRkZCMzVCIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjA3ODE2Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImNvaW4iIHgxPSIxNyIgeTE9Ijc2IiB4Mj0iNDgiIHkyPSI5NiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNGRkQzNkQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNjhGMjgiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibGVhZiIgeDE9IjUxIiB5MT0iOSIgeDI9Ijc5IiB5Mj0iMzkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjQTVFODZDIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDJCOTZCIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxwYXRoIGQ9Ik02NyA0M2MtOS0xMC05LTIyLTUtMjkgMTEgMiAxOCAxMiAxNSAyNSIgZmlsbD0idXJsKCNsZWFmKSIvPjxwYXRoIGQ9Ik02NCA0MEM0OSAzMSA0NyAxOSA1MCAxMWMxMi0xIDIxIDggMjEgMjIiIGZpbGw9IiM2N0NGNzgiLz48cGF0aCBkPSJNNjggNDNWMjYiIHN0cm9rZT0iIzM5OUQ1OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTUxIDQ4YzAtNyA4LTEyIDE4LTEyczE4IDUgMTggMTIiIHN0cm9rZT0iI0Q5NjgxMiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNDggNTBjLTggOC0xMiAxOC0xMiAzMSAwIDE3IDE0IDI4IDM2IDI4czM2LTExIDM2LTI4YzAtMTMtNC0yMy0xMi0zMSIgZmlsbD0idXJsKCNiYWcpIi8+PHBhdGggZD0iTTU3IDc3YzQtOCAxNS04IDE5IDAgNC04IDE1LTggMTkgMCA2IDEzLTE5IDI1LTE5IDI1UzUxIDkwIDU3IDc3WiIgZmlsbD0iI0ZGRkRGOCIvPgo8ZWxsaXBzZSBjeD0iMzEiIGN5PSI5NiIgcng9IjE4IiByeT0iNyIgZmlsbD0iI0Q5NkMxMiIvPjxwYXRoIGQ9Ik0xMyA4N2MwLTQgOC03IDE4LTdzMTggMyAxOCA3djhjMCA0LTggNy0xOCA3cy0xOC0zLTE4LTd2LThaIiBmaWxsPSJ1cmwoI2NvaW4pIi8+PGVsbGlwc2UgY3g9IjMxIiBjeT0iODciIHJ4PSIxOCIgcnk9IjciIGZpbGw9IiNGRkQzNkQiIHN0cm9rZT0iI0U5OEEyMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEzIDc3YzAtNCA4LTcgMTgtN3MxOCAzIDE4IDd2OGMwIDQtOCA3LTE4IDdzLTE4LTMtMTgtN3YtOFoiIGZpbGw9InVybCgjY29pbikiLz48ZWxsaXBzZSBjeD0iMzEiIGN5PSI3NyIgcng9IjE4IiByeT0iNyIgZmlsbD0iI0ZGRTA4QiIgc3Ryb2tlPSIjRTk4QTIwIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTEwNSAyNHYxMG0tNS01aDEwTTk1IDEydjZtLTMtM2g2IiBzdHJva2U9IiNGNjhGMjgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" width="28" height="28">Zakat</a>
-          <a href="#curated" class="qs-cat"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJoZWFydCIgeDE9IjY5IiB5MT0iMTYiIHgyPSIxMDMiIHkyPSI1OCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNGRjlBNTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGMDVCMjQiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ic2tpbiIgeDE9IjMxIiB5MT0iNjYiIHgyPSI5NSIgeTI9Ijk4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iI0ZGRTBDNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Y1QjU4QiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBkPSJNNjkgMzBjMC0xMiAxNS0xOCAyNC03IDktMTEgMjQtNSAyNCA3IDAgMTgtMjQgMzMtMjQgMzNTNjkgNDggNjkgMzBaIiBmaWxsPSJ1cmwoI2hlYXJ0KSIvPjxwYXRoIGQ9Ik0xOCA3NmM4LTQgMTUtNyAyNC03aDE1YzUgMCA5IDQgOSA4cy00IDctOSA3SDQ1YzEzIDAgMjctNSAzNy0xMSA4LTUgMTctNyAyMi0yIDQgNCAyIDktMyAxMi0xOCAxMy0zNCAyMS01NiAyMUgzMWMtNyAwLTEzLTMtMTgtN0w3IDkxYy00LTQtMi0xMSAzLTEzbDgtMloiIGZpbGw9InVybCgjc2tpbikiLz48cGF0aCBkPSJNNyA5MWM5IDYgMTUgMTEgMjQgMTFoMTB2MTNIMjZjLTEwIDAtMTgtNS0yNS0xMSIgZmlsbD0iI0Y2OEYyOCIvPjxwYXRoIGQ9Ik0xOSA3OWM2LTMgMTMtNSAyMC01aDE3IiBzdHJva2U9IiNFOTlBNzAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTQ5IDI4djltLTUtNGgxME01NiAxNHY2bS0zLTNoNiIgc3Ryb2tlPSIjRjY4RjI4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMDggNzB2OG0tNC00aDgiIHN0cm9rZT0iI0Y2OEYyOCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" alt="" width="28" height="28">Infaq</a>
+        <div class="kc-list">
+          <a href="#curated" class="kc">Zakat<img class="kc-ic" src="assets/zakat-svg-icons/zakat.svg" alt="" width="34" height="34"></a>
+          <a href="#curated" class="kc">Infak/Sedekah<img class="kc-ic" src="assets/zakat-svg-icons/infak-sedekah.svg" alt="" width="34" height="34"></a>
+          <a href="campaign.html" class="kc">Galang Dana<img class="kc-ic" src="assets/zakat-svg-icons/galang-dana.svg" alt="" width="34" height="34"></a>
+          <a href="#curated" class="kc">Fidyah<img class="kc-ic" src="assets/zakat-svg-icons/fidyah.svg" alt="" width="34" height="34"></a>
+          <button type="button" class="kc" data-zakat-calc>Kalkulator Zakat<img class="kc-ic" src="assets/zakat-svg-icons/kalkulator-zakat.svg" alt="" width="34" height="34"></button>
+          <a href="#curated" class="kc">Qurban<img class="kc-ic" src="assets/zakat-svg-icons/qurban.svg" alt="" width="34" height="34"></a>
           <a href="#curated" class="qs-cat"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJ0aWxlIiB4MT0iMjQiIHkxPSIxOSIgeDI9IjU3IiB5Mj0iNTQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjRkZCMzVCIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjA3ODE4Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InBsdXMiIHgxPSI3NyIgeTE9IjcwIiB4Mj0iMTExIiB5Mj0iMTA0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iI0ZGQzE2QSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0YwNzgxOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIxOSIgeT0iMTciIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjEwIiBmaWxsPSJ1cmwoI3RpbGUpIi8+PHJlY3QgeD0iNjIiIHk9IjE3IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSIxMCIgZmlsbD0idXJsKCN0aWxlKSIvPjxyZWN0IHg9IjE5IiB5PSI2MCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjM1IiByeD0iMTAiIGZpbGw9InVybCgjdGlsZSkiLz48cmVjdCB4PSI2MiIgeT0iNjAiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjEwIiBmaWxsPSJ1cmwoI3RpbGUpIi8+PHJlY3QgeD0iMjQiIHk9IjIyIiB3aWR0aD0iMjUiIGhlaWdodD0iMjUiIHJ4PSI3IiBmaWxsPSIjRkZEOUE3IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSI2NyIgeT0iMjIiIHdpZHRoPSIyNSIgaGVpZ2h0PSIyNSIgcng9IjciIGZpbGw9IiNGRkQ5QTciIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjI0IiB5PSI2NSIgd2lkdGg9IjI1IiBoZWlnaHQ9IjI1IiByeD0iNyIgZmlsbD0iI0ZGRDlBNyIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iNjciIHk9IjY1IiB3aWR0aD0iMjUiIGhlaWdodD0iMjUiIHJ4PSI3IiBmaWxsPSIjRkZEOUE3IiBvcGFjaXR5PSIuNTUiLz4KPGNpcmNsZSBjeD0iOTYiIGN5PSI5MiIgcj0iMjIiIGZpbGw9InVybCgjcGx1cykiLz48cGF0aCBkPSJNOTYgODF2MjJtLTExLTExaDIyIiBzdHJva2U9IiNGRkZERjgiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" width="28" height="28">Program Pilar</a>
         </div>
       </div>
@@ -683,20 +677,6 @@ section,form{scroll-margin-top:100px}
           </div>
         </form>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= KATEGORI (KARTU) ================= -->
-<section class="kc-section" aria-label="Kategori">
-  <div class="container">
-    <div class="kc-list">
-        <a href="#curated" class="kc">Zakat<img class="kc-ic" src="assets/zakat-svg-icons/zakat.svg" alt="" width="34" height="34"></a>
-        <a href="#curated" class="kc">Infak/Sedekah<img class="kc-ic" src="assets/zakat-svg-icons/infak-sedekah.svg" alt="" width="34" height="34"></a>
-        <a href="campaign.html" class="kc">Galang Dana<img class="kc-ic" src="assets/zakat-svg-icons/galang-dana.svg" alt="" width="34" height="34"></a>
-        <a href="#curated" class="kc">Fidyah<img class="kc-ic" src="assets/zakat-svg-icons/fidyah.svg" alt="" width="34" height="34"></a>
-        <button type="button" class="kc" data-zakat-calc>Kalkulator Zakat<img class="kc-ic" src="assets/zakat-svg-icons/kalkulator-zakat.svg" alt="" width="34" height="34"></button>
-        <a href="#curated" class="kc">Qurban<img class="kc-ic" src="assets/zakat-svg-icons/qurban.svg" alt="" width="34" height="34"></a>
     </div>
   </div>
 </section>
