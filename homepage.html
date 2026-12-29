@@ -117,8 +117,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 /* ---------- Section heads ---------- */
 section,form{scroll-margin-top:100px}
 .section{padding:44px 0 0}
-#program{padding-top:80px}
-@media (max-width:860px){#program{padding-top:56px}.banner{margin-top:44px}}
+@media (max-width:860px){.banner{margin-top:44px}}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .section-head h2{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .section-head h2 .icon{width:26px;height:26px;color:var(--orange);stroke-width:2.2}
@@ -148,52 +147,12 @@ section,form{scroll-margin-top:100px}
 
 /* ---------- Popular programs ---------- */
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px}
-.prog{display:grid;grid-template-columns:160px 1fr;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
-.prog:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(30,20,10,.12)}
-.prog-media img{width:100%;height:100%;object-fit:cover}
-.prog-body{padding:12px 16px 14px}
 .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--orange);background:var(--orange-50);border-radius:6px;padding:2px 8px}
-.prog h3{font-size:15px;font-weight:800;letter-spacing:-.01em;margin-top:6px}
-.donors{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:4px}
-.avatars{display:flex}
-.avatars i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;margin-left:-5px}
-.avatars i:first-child{margin-left:0}
-.prog-foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px}
-.prog-foot small{display:block;font-size:11px;color:var(--muted)}
-.prog-foot strong{font-size:14px;font-weight:800}
 
 
 /* Horizontal scroller */
-.scroller-wrap{position:relative}
-.h-scroll{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px) / 1.55);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 2px;padding:6px 2px 18px;margin:-6px -2px 0;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
-.h-scroll::-webkit-scrollbar{display:none}
-.h-scroll.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
-.h-scroll.dragging .prog{pointer-events:none}
-.h-scroll .prog{scroll-snap-align:start}
-.h-scroll img{-webkit-user-drag:none;user-select:none}
-.head-right{display:flex;align-items:center;gap:16px}
-.scroll-btns{display:flex;gap:8px}
-.scroll-btns button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;transition:background .2s,border-color .2s,opacity .2s,color .2s}
-.scroll-btns button:hover:not(:disabled){background:var(--orange);border-color:var(--orange);color:#fff}
-.scroll-btns button:disabled{opacity:.35;cursor:default}
-.scroll-btns .icon{width:16px;height:16px}
-.scroll-bar{height:4px;background:#F1ECE6;border-radius:4px;max-width:160px;margin:0 auto;overflow:hidden}
-.scroll-bar span{display:block;height:100%;width:40%;background:var(--orange);border-radius:inherit;transition:transform .1s linear}
 
 /* Bigger cards inside the horizontal scroller */
-.h-scroll .prog{grid-template-columns:42% 1fr;min-height:220px;border-radius:20px}
-.h-scroll .prog-body{padding:20px 22px 20px;display:flex;flex-direction:column}
-.h-scroll .tag{font-size:12px;padding:3px 10px;align-self:flex-start}
-.h-scroll .prog h3{font-size:19px;line-height:1.3;margin-top:10px}
-.h-scroll .donors{font-size:12px;margin-top:8px}
-.h-scroll .avatars i{width:20px;height:20px}
-.h-scroll .prog-foot{margin-top:auto;padding-top:16px}
-.h-scroll .prog-foot small{font-size:12px}
-.h-scroll .prog-foot strong{font-size:18px}
-.h-scroll .prog-foot .btn{padding:10px 22px;font-size:14px}
-@media (max-width:860px){.h-scroll{grid-auto-columns:calc((100% - 20px) / 1.08)}}
-@media (max-width:560px){.h-scroll .prog{grid-template-columns:1fr;grid-template-rows:170px auto}.h-scroll .prog h3{font-size:17px}}
-@media (max-width:560px){.scroll-btns{display:none}}
 
 /* ---------- Banner carousel ---------- */
 .banner{position:relative;margin-top:64px;border-radius:20px;overflow:hidden;background:linear-gradient(100deg,#FBF4E6 0%,#F6EFD9 45%,#EEF1DA 100%);min-height:176px;box-shadow:var(--shadow-sm)}
@@ -299,7 +258,6 @@ section,form{scroll-margin-top:100px}
   .nav{padding:10px 10px 10px 18px;gap:12px}
   .nav-actions .btn-primary span{display:none}
   .grid-4{grid-template-columns:1fr}
-  .prog{grid-template-columns:120px 1fr}
   .footer-top{grid-template-columns:1fr 1fr}
   .footer .about,.footer .newsletter{grid-column:span 2}
   .footer-bottom{flex-direction:column;gap:10px;text-align:center}
@@ -331,12 +289,10 @@ section,form{scroll-margin-top:100px}
 }
 @media (max-width:640px){
   .section{padding-top:36px}
-  #program{padding-top:48px}
   .section-head{gap:12px;align-items:flex-end}
   .section-head h2{font-size:18px;line-height:1.25;gap:8px}
   .section-head h2 .icon{width:22px;height:22px;flex-shrink:0}
   .link-more{font-size:12px}
-  .head-right{gap:0}
   /* kategori: 3 x 2 */
   .cat-bar{padding:12px;border-radius:14px}
   .cat-list{grid-template-columns:repeat(3,1fr);gap:8px;padding:0}
@@ -363,9 +319,6 @@ section,form{scroll-margin-top:100px}
   .hero p{font-size:14px}
 }
 @media (max-width:420px){
-  .h-scroll .prog-foot{flex-wrap:wrap;gap:12px}
-  .h-scroll .prog-foot .btn{width:100%}
-  .h-scroll .prog-foot strong{font-size:17px}
 }
 @media (max-width:380px){
   .hero h1{font-size:30px}
@@ -477,13 +430,12 @@ section,form{scroll-margin-top:100px}
 @media (max-width:640px){.hero-nav{width:36px;height:36px}.hero-nav .icon{width:16px;height:16px}.hero-nav.prev{left:10px}.hero-nav.next{right:10px}}
 
 /* Card → halaman campaign (stretched link) */
-.card,.prog{position:relative}
-.card-title a::after,.prog h3 a::after{content:"";position:absolute;inset:0;z-index:1}
-.fav,.prog-foot .btn{position:relative;z-index:2}
+.card{position:relative}
+.card-title a::after{content:"";position:absolute;inset:0;z-index:1}
+.fav{position:relative;z-index:2}
 .fav{position:absolute}
-.card-title a:focus-visible,.prog h3 a:focus-visible{outline:none}
-.card:focus-within,.prog:focus-within{box-shadow:0 0 0 3px var(--orange),0 14px 32px rgba(30,20,10,.12)}
-.h-scroll.dragging .prog h3 a{pointer-events:none}
+.card-title a:focus-visible{outline:none}
+.card:focus-within{box-shadow:0 0 0 3px var(--orange),0 14px 32px rgba(30,20,10,.12)}
 
 /* ---------- Kategori Pilihan + Donasi Segera ---------- */
 .quick-section{padding-top:28px}
@@ -651,7 +603,7 @@ section,form{scroll-margin-top:100px}
       <div class="nav-links" id="navLinks">
         <a href="#curated">Zakat <svg class="icon chev"><use href="#i-chev"/></svg></a>
         <a href="#curated">Infak <svg class="icon chev"><use href="#i-chev"/></svg></a>
-        <a href="#program">Program <svg class="icon chev"><use href="#i-chev"/></svg></a>
+        <a href="#curated">Program <svg class="icon chev"><use href="#i-chev"/></svg></a>
       </div>
       <div class="nav-actions">
         <button class="icon-btn" aria-label="Cari" id="searchBtn" aria-expanded="false" aria-controls="searchPanel"><svg class="icon"><use href="#i-search"/></svg></button>
@@ -742,7 +694,7 @@ section,form{scroll-margin-top:100px}
         <a href="#curated" class="kc">Zakat<img class="kc-ic" src="assets/zakat-svg-icons/zakat.svg" alt="" width="34" height="34"></a>
         <a href="#curated" class="kc">Infak/Sedekah<img class="kc-ic" src="assets/zakat-svg-icons/infak-sedekah.svg" alt="" width="34" height="34"></a>
         <a href="campaign.html" class="kc">Galang Dana<img class="kc-ic" src="assets/zakat-svg-icons/galang-dana.svg" alt="" width="34" height="34"></a>
-        <a href="#program" class="kc">Fidyah<img class="kc-ic" src="assets/zakat-svg-icons/fidyah.svg" alt="" width="34" height="34"></a>
+        <a href="#curated" class="kc">Fidyah<img class="kc-ic" src="assets/zakat-svg-icons/fidyah.svg" alt="" width="34" height="34"></a>
         <button type="button" class="kc" data-zakat-calc>Kalkulator Zakat<img class="kc-ic" src="assets/zakat-svg-icons/kalkulator-zakat.svg" alt="" width="34" height="34"></button>
         <a href="#curated" class="kc">Qurban<img class="kc-ic" src="assets/zakat-svg-icons/qurban.svg" alt="" width="34" height="34"></a>
     </div>
@@ -782,62 +734,6 @@ section,form{scroll-margin-top:100px}
     <div class="trend-dots" id="trendDots" aria-hidden="true"></div>
   </div>
 </section>
-
-<!-- ================= POPULAR PROGRAMS ================= -->
-<section class="section" id="program">
-  <div class="container">
-    <div class="section-head">
-      <h2><svg class="icon"><use href="#i-heart"/></svg>Program yang Sering Donatur Donasikan</h2>
-      <div class="head-right">
-        <a href="#curated" class="link-more">Lihat Semua Program <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <div class="scroll-btns">
-          <button id="progPrev" aria-label="Geser ke kiri"><svg class="icon"><use href="#i-left"/></svg></button>
-          <button id="progNext" aria-label="Geser ke kanan"><svg class="icon"><use href="#i-right"/></svg></button>
-        </div>
-      </div>
-    </div>
-    <div class="scroller-wrap">
-    <div class="h-scroll" id="progScroll">
-      <article class="prog">
-        <div class="prog-media"><img src="https://cdn.lazismu.org/8375/conversions/WebCard-Infaq-Umum-card.jpg" alt="Infaq Umum" loading="lazy"></div>
-        <div class="prog-body"><span class="tag">Sedekah Subuh</span>
-          <h3><a href="campaign.html">Sedekah Subuh untuk Program Pilar</a></h3>
-          <div class="donors"><span class="avatars"><i style="background:#F2994A"></i><i style="background:#2D9CDB"></i><i style="background:#27AE60"></i><i style="background:#BB6BD9"></i></span>4.812 donatur bulan ini</div>
-          <div class="prog-foot"><div><small>Terkumpul</small><strong>Rp 286.540.000</strong></div><a href="donasi.html" class="btn btn-primary btn-sm">Donasi</a></div>
-        </div>
-      </article>
-      <article class="prog">
-        <div class="prog-media"><img src="https://cdn.lazismu.org/30074/conversions/1Zq6iziixzirdB56UbbMnUt7Tjpe7Z-metaV2ViY2FyZCBGaWR5YWggNDcucG5n--card.jpg" alt="Fidyah" loading="lazy"></div>
-        <div class="prog-body"><span class="tag">Pangan</span>
-          <h3><a href="campaign.html">Infak Paket Pangan untuk Keluarga Dhuafa</a></h3>
-          <div class="donors"><span class="avatars"><i style="background:#27AE60"></i><i style="background:#2D9CDB"></i><i style="background:#F2C94C"></i><i style="background:#EB5757"></i></span>3.761 donatur bulan ini</div>
-          <div class="prog-foot"><div><small>Terkumpul</small><strong>Rp 148.793.224</strong></div><a href="donasi.html" class="btn btn-primary btn-sm">Donasi</a></div>
-        </div>
-      </article>
-      <article class="prog">
-        <div class="prog-media"><img src="https://cdn.lazismu.org/8376/conversions/WebCard-Zakat-Profesi-card.jpg" alt="Zakat Profesi" loading="lazy"></div>
-        <div class="prog-body"><span class="tag">Zakat</span>
-          <h3><a href="campaign.html">Zakat Penghasilan Bulanan</a></h3>
-          <div class="donors"><span class="avatars"><i style="background:#2D9CDB"></i><i style="background:#F2994A"></i><i style="background:#EB5757"></i><i style="background:#27AE60"></i></span>2.994 donatur bulan ini</div>
-          <div class="prog-foot"><div><small>Terkumpul</small><strong>Rp 242.934.255</strong></div><a href="donasi.html" class="btn btn-primary btn-sm">Donasi</a></div>
-        </div>
-      </article>
-      <article class="prog">
-        <div class="prog-media"><img src="https://cdn.lazismu.org/8379/conversions/WebCard-Zakat-Maal-card.jpg" alt="Zakat Maal" loading="lazy"></div>
-        <div class="prog-body"><span class="tag">Pendidikan</span>
-          <h3><a href="campaign.html">Beasiswa Pendidikan Anak Indonesia</a></h3>
-          <div class="donors"><span class="avatars"><i style="background:#EB5757"></i><i style="background:#F2994A"></i><i style="background:#2D9CDB"></i><i style="background:#27AE60"></i></span>2.108 donatur bulan ini</div>
-          <div class="prog-foot"><div><small>Terkumpul</small><strong>Rp 92.512.897</strong></div><a href="donasi.html" class="btn btn-primary btn-sm">Donasi</a></div>
-        </div>
-      </article>
-    </div>
-    <div class="scroll-bar" aria-hidden="true"><span id="progBar"></span></div>
-    </div>
-
-  </div>
-</section>
-
-
 
 <!-- ================= CURATED ================= -->
 <section class="curated" id="curated">
@@ -929,7 +825,7 @@ section,form{scroll-margin-top:100px}
           <a href="#" aria-label="LinkedIn"><svg class="icon"><use href="#s-in"/></svg></a>
         </div>
       </div>
-      <div><h4>Menu Utama</h4><ul><li><a href="#curated">Zakat</a></li><li><a href="#curated">Infak</a></li><li><a href="#program">Program</a></li><li><a href="#">Tentang Kami</a></li></ul></div>
+      <div><h4>Menu Utama</h4><ul><li><a href="#curated">Zakat</a></li><li><a href="#curated">Infak</a></li><li><a href="#curated">Program</a></li><li><a href="#">Tentang Kami</a></li></ul></div>
       <div><h4>Layanan</h4><ul><li><a href="#">Cara Donasi</a></li><li><a href="#">Konfirmasi Donasi</a></li><li><a href="#">Laporan Penyaluran</a></li><li><a href="#">Kontak Kami</a></li></ul></div>
       <div><h4>Informasi</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Syarat &amp; Ketentuan</a></li><li><a href="#">Kebijakan Privasi</a></li></ul></div>
       <div class="newsletter">
@@ -1043,9 +939,9 @@ document.getElementById('waFab').href=`https://wa.me/${WA_NUMBER}?text=${encodeU
 (()=>{
   const btn=document.getElementById('searchBtn'),panel=document.getElementById('searchPanel'),input=document.getElementById('searchInput'),list=document.getElementById('searchResults');
   const items=[];const seen=new Set();
-  document.querySelectorAll('article.card, article.prog').forEach(el=>{
+  document.querySelectorAll('article.card').forEach(el=>{
     const title=(el.querySelector('.card-title, h3')||{}).textContent?.trim();if(!title||seen.has(title))return;seen.add(title);
-    const amt=(el.querySelector('.amount-row span, .prog-foot strong')||{}).textContent||'';
+    const amt=(el.querySelector('.amount-row span')||{}).textContent||'';
     items.push({title,amt,img:el.querySelector('img')?.src,el});
   });
   const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -1167,28 +1063,6 @@ document.getElementById('waFab').href=`https://wa.me/${WA_NUMBER}?text=${encodeU
 
 // Favorite toggles
 document.querySelectorAll('.fav').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('active')));
-
-
-// Horizontal scroll: Program yang Sering Donatur Donasikan
-(()=>{
-  const el=document.getElementById('progScroll'),prev=document.getElementById('progPrev'),next=document.getElementById('progNext'),bar=document.getElementById('progBar');
-  const step=()=>el.querySelector('.prog').offsetWidth+20;
-  prev.onclick=()=>el.scrollBy({left:-step(),behavior:'smooth'});
-  next.onclick=()=>el.scrollBy({left:step(),behavior:'smooth'});
-  const update=()=>{
-    const max=el.scrollWidth-el.clientWidth;
-    prev.disabled=el.scrollLeft<=2; next.disabled=el.scrollLeft>=max-2;
-    const ratio=el.clientWidth/el.scrollWidth; bar.style.width=(ratio*100)+'%';
-    bar.style.transform=`translateX(${max?el.scrollLeft/max*(1/ratio-1)*100:0}%)`;
-  };
-  el.addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
-  // drag dengan mouse
-  let down=false,startX=0,startL=0,moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;startX=e.clientX;startL=el.scrollLeft});
-  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-startX;if(Math.abs(dx)>4){moved=true;el.classList.add('dragging')}if(moved)el.scrollLeft=startL-dx});
-  addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){const s=step();el.classList.remove('dragging');el.scrollTo({left:Math.round(el.scrollLeft/s)*s,behavior:'smooth'})}});
-  el.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
-})();
 
 
 // Curated: tampilkan lebih banyak
