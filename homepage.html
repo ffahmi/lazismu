@@ -441,10 +441,6 @@ section,form{scroll-margin-top:100px}
 .quick-section{padding-top:28px}
 .qs-box{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px}
 .qs-title{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
-.qs-cat{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:600;transition:background .2s,border-color .2s,transform .2s}
-.qs-cat img{width:28px;height:28px;transition:transform .2s}
-.qs-cat:hover{background:var(--orange-50);border-color:#F8C08F;transform:translateY(-2px)}
-.qs-cat:hover img{transform:scale(1.08)}
 .qs-card{border:1px solid var(--line);border-radius:12px;padding:14px}
 .qs-prog{display:flex;gap:16px;align-items:center}
 .qs-prog img{width:140px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;flex:none}
@@ -535,12 +531,11 @@ section,form{scroll-margin-top:100px}
 
 /* ---------- Kartu kategori ---------- */
 .qs-cats{display:flex;flex-direction:column}
-.kc-list{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr auto;gap:10px}
+.kc-list{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:10px}
 .kc{position:relative;display:flex;align-items:flex-end;min-height:76px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px;font-weight:700;color:var(--ink);text-align:left;line-height:1.25;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
 .kc-ic{position:absolute;top:10px;right:10px;width:34px;height:34px;transition:transform .2s}
 .kc:hover{background:#FFFAF5;border-color:#F8C08F;transform:translateY(-2px);box-shadow:var(--shadow-sm)}
 .kc:hover .kc-ic{transform:scale(1.08)}
-.kc-list .qs-cat{grid-column:1/-1;font-weight:700}
 @media (max-width:640px){
   .kc-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
   .kc-ic{width:30px;height:30px}
@@ -660,7 +655,6 @@ section,form{scroll-margin-top:100px}
           <a href="#curated" class="kc">Fidyah<img class="kc-ic" src="assets/zakat-svg-icons/fidyah.svg" alt="" width="34" height="34"></a>
           <button type="button" class="kc" data-zakat-calc>Kalkulator Zakat<img class="kc-ic" src="assets/zakat-svg-icons/kalkulator-zakat.svg" alt="" width="34" height="34"></button>
           <a href="#curated" class="kc">Qurban<img class="kc-ic" src="assets/zakat-svg-icons/qurban.svg" alt="" width="34" height="34"></a>
-          <a href="#curated" class="qs-cat"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJ0aWxlIiB4MT0iMjQiIHkxPSIxOSIgeDI9IjU3IiB5Mj0iNTQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjRkZCMzVCIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjA3ODE4Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InBsdXMiIHgxPSI3NyIgeTE9IjcwIiB4Mj0iMTExIiB5Mj0iMTA0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iI0ZGQzE2QSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0YwNzgxOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIxOSIgeT0iMTciIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjEwIiBmaWxsPSJ1cmwoI3RpbGUpIi8+PHJlY3QgeD0iNjIiIHk9IjE3IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSIxMCIgZmlsbD0idXJsKCN0aWxlKSIvPjxyZWN0IHg9IjE5IiB5PSI2MCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjM1IiByeD0iMTAiIGZpbGw9InVybCgjdGlsZSkiLz48cmVjdCB4PSI2MiIgeT0iNjAiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjEwIiBmaWxsPSJ1cmwoI3RpbGUpIi8+PHJlY3QgeD0iMjQiIHk9IjIyIiB3aWR0aD0iMjUiIGhlaWdodD0iMjUiIHJ4PSI3IiBmaWxsPSIjRkZEOUE3IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSI2NyIgeT0iMjIiIHdpZHRoPSIyNSIgaGVpZ2h0PSIyNSIgcng9IjciIGZpbGw9IiNGRkQ5QTciIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjI0IiB5PSI2NSIgd2lkdGg9IjI1IiBoZWlnaHQ9IjI1IiByeD0iNyIgZmlsbD0iI0ZGRDlBNyIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iNjciIHk9IjY1IiB3aWR0aD0iMjUiIGhlaWdodD0iMjUiIHJ4PSI3IiBmaWxsPSIjRkZEOUE3IiBvcGFjaXR5PSIuNTUiLz4KPGNpcmNsZSBjeD0iOTYiIGN5PSI5MiIgcj0iMjIiIGZpbGw9InVybCgjcGx1cykiLz48cGF0aCBkPSJNOTYgODF2MjJtLTExLTExaDIyIiBzdHJva2U9IiNGRkZERjgiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" width="28" height="28">Program Pilar</a>
         </div>
       </div>
       <div class="qs-donate">
