@@ -439,20 +439,20 @@ const qs=new URLSearchParams(location.search),q=+qs.get('nominal');if(q)setAmt(q
 const qm=qs.get('metode'),qi=qm&&[...document.querySelectorAll('[name=pay]')].find(i=>i.value===qm);if(qi){qi.checked=true;qi.dispatchEvent(new Event('change',{bubbles:true}))}
 
 // Data dari halaman daftar.html (tersimpan selama tab ini terbuka)
-const store={get:k=>{try{return sessionStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}}};
+const store={get:k=>{try{return sessionStorage.getItem(k)}catch{return null}}};
 const akun=JSON.parse(store.get('akun')||'null');
 if(akun){$('name').value=akun.nama;$('email').value=akun.email;$('phone').value=akun.hp;$('phone').dispatchEvent(new Event('input'));
   if(qs.has('daftar'))toast('Data donatur sudah terisi otomatis')}
 
-// Popup ajakan daftar: muncul sekali per kunjungan, tidak muncul jika sudah daftar
+// Popup ajakan daftar: muncul setiap halaman dibuka atau direload, kecuali sudah daftar
 (()=>{
   const pop=$('regPop');
   pop.querySelectorAll('button').forEach(b=>b.onclick=()=>pop.close());
   pop.addEventListener('click',e=>{if(e.target===pop)pop.close()});
   $('regLink').addEventListener('click',()=>{const p=new URLSearchParams(),m=document.querySelector('[name=pay]:checked');
     if(amount())p.set('nominal',amount());if(m)p.set('metode',m.value);$('regLink').href='daftar.html'+(p.size?'?'+p:'')});
-  if(akun||store.get('popupDaftar'))return;
-  const img=pop.querySelector('img'),show=()=>setTimeout(()=>{if(document.body.classList.contains('pay-open'))return;pop.showModal();store.set('popupDaftar','1')},700);
+  if(akun)return;
+  const img=pop.querySelector('img'),show=()=>setTimeout(()=>{if(document.body.classList.contains('pay-open'))return;pop.showModal()},700);
   img.complete?show():img.addEventListener('load',show,{once:true});
 })();
 update();
