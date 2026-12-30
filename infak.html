@@ -82,7 +82,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .picks{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
 .picks li{display:flex}
 .pick{flex:1;display:flex;flex-direction:column;min-height:148px;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
-.pick .icon{width:28px;height:28px;color:var(--orange);margin-bottom:auto}
+.pick-ic{width:44px;height:44px;margin-bottom:auto}
 .pick b{display:block;margin-top:16px;font-size:16px;font-weight:700;line-height:1.3}
 .pick small{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:#6B6B6B}
 .pick:hover{background:#FFFAF5;border-color:#F8C08F;transform:translateY(-2px);box-shadow:var(--shadow-sm)}
@@ -103,7 +103,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 /* Cara berinfak */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:24px}
 .steps li{position:relative}
-.steps li:not(:last-child)::after{content:"";position:absolute;top:17px;left:48px;right:-20px;height:2px;background:#FBD9B8}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:17px;left:36px;right:-32px;height:2px;background:#FBD9B8}
 .steps .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--orange-50);color:#B84F00;font-size:15px;font-weight:800}
 .steps h3{margin-top:14px;font-size:16px;font-weight:700}
 .steps p{margin-top:6px;font-size:14px;line-height:1.65;color:var(--ink-2)}
@@ -112,9 +112,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .impact{margin-top:72px;padding:56px 0;color:#fff;background:radial-gradient(900px 500px at 0% 0%,rgba(255,180,100,.22),transparent 60%),linear-gradient(135deg,#DD6309 0%,#C9540A 55%,#A84206 100%)}
 .impact h2{font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.025em}
 .nums{display:grid;grid-template-columns:1fr 1.6fr .8fr 1fr;gap:32px;margin-top:24px}
-.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.nums div{position:relative;padding-top:60px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .nums dd{font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nums dt{margin-top:4px;font-size:14px;font-weight:500}
+.nums .ic{position:absolute;top:0;left:0;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18)}
+.nums .ic .icon{width:24px;height:24px}
 
 /* Testimoni */
 .testi{list-style:none;columns:3;column-gap:20px;margin-top:22px}
@@ -189,8 +191,12 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   .nav-actions .btn-ghost{display:none}
   .ihero{grid-template-columns:1fr;padding:28px;gap:28px}
   .ihero figure{order:-1}
-  .picks,.why,.steps,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps li::after{display:none}
+  .picks,.why,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr;gap:20px}
+  .steps li{padding-left:52px}
+  .steps .n{position:absolute;left:0;top:0}
+  .steps h3{margin-top:0;padding-top:6px}
+  .steps li:not(:last-child)::after{top:36px;bottom:-20px;left:17px;right:auto;width:2px;height:auto}
   .testi{columns:2}
   .faq{grid-template-columns:1fr;gap:16px}
 }
@@ -209,10 +215,6 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   .pick b{font-size:15px}
   .why{gap:24px 20px}
   .ayat{padding:28px 20px;border-radius:18px}
-  .steps{grid-template-columns:1fr;gap:20px}
-  .steps li{padding-left:52px}
-  .steps .n{position:absolute;left:0;top:0}
-  .steps h3{margin-top:0;padding-top:6px}
   .impact{margin-top:48px;padding:40px 0}
   .nums{gap:24px 20px}
   .nums .wide{grid-column:span 2;order:-1}
@@ -250,23 +252,19 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     <symbol id="i-hand" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.8-2.8l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5A2.5 2.5 0 0 0 16 5l-.5.5L15 5a2.5 2.5 0 0 0-3.5 3.5L15.5 12z"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
-    <symbol id="c-edu" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v5"/></symbol>
-    <symbol id="c-health" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M12 9v6M9 12h6"/></symbol>
     <symbol id="c-eco" viewBox="0 0 24 24"><path d="M12 22V11"/><path d="M12 11C12 7 9 4 4 4c0 4 3 7 8 7z"/><path d="M12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/></symbol>
-    <symbol id="c-mosque" viewBox="0 0 24 24"><path d="M12 3v2"/><path d="M6 13a6 6 0 0 1 12 0"/><path d="M4 21v-8h16v8"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/><path d="M2 21h20"/></symbol>
-    <symbol id="c-people" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.2"/><circle cx="19" cy="9" r="2.2"/><path d="M7 20v-2a5 5 0 0 1 10 0v2"/><path d="M1.5 18a3.5 3.5 0 0 1 5-3.2M22.5 18a3.5 3.5 0 0 0-5-3.2"/></symbol>
-    <symbol id="c-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-10-1 10-4 16-9 17z"/><path d="M4 21c3-5 6-8 10-10"/></symbol>
     <symbol id="s-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
     <symbol id="s-fb" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></symbol>
     <symbol id="s-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
     <symbol id="s-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.8 2.4 4.5 5 4.7"/></symbol>
     <symbol id="s-in" viewBox="0 0 24 24"><path d="M5 9v11M5 4.5v.01M10 20v-6.5a3.5 3.5 0 0 1 7 0V20M10 9v11"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 3v4M4.9 8.9l2 2M19.100 8.900l-2 2M2 18h3M19 18h3M7.500 18a4.500 4.500 0 0 1 9 0M2 21.500h20"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.500s7-6.300 7-11.500a7 7 0 0 0-14 0c0 5.200 7 11.500 7 11.500z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16 9.500"/></symbol>
     <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h4"/></symbol>
   </defs>
 </svg>
@@ -318,13 +316,13 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   <section class="sec container" id="peruntukan" aria-labelledby="h-pick">
     <h2 id="h-pick">Pilih Peruntukan Infak</h2>
     <ul class="picks">
-      <li class="feat"><a class="pick" href="donasi.html?infak=Awali%20Harimu%20Dengan%20Sedekah%20Subuh"><svg class="icon"><use href="#i-sun"/></svg><b>Awali Harimu Dengan Sedekah Subuh</b><small>Satu kebaikan sebelum hari dimulai.</small></a></li>
-      <li><a class="pick" href="donasi.html?infak=Infak%20Pilar%20Lingkungan"><svg class="icon"><use href="#c-leaf"/></svg><b>Pilar Lingkungan</b><small>Menjaga Bumi</small></a></li>
-      <li><a class="pick" href="donasi.html?infak=Infak%20Pilar%20Kemanusiaan"><svg class="icon"><use href="#c-people"/></svg><b>Pilar Kemanusiaan</b><small>Sahabat Kemanusiaan</small></a></li>
-      <li><a class="pick" href="donasi.html?infak=Infak%20Pilar%20Sosial%20Dakwah"><svg class="icon"><use href="#c-mosque"/></svg><b>Pilar Sosial Dakwah</b><small>Membangun Masyarakat yang Berkualitas</small></a></li>
-      <li><a class="pick" href="donasi.html?infak=Infak%20Pilar%20Ekonomi"><svg class="icon"><use href="#i-trend"/></svg><b>Pilar Ekonomi</b><small>Membangun Ekonomi</small></a></li>
-      <li><a class="pick" href="donasi.html?infak=Infak%20Pilar%20Pendidikan"><svg class="icon"><use href="#c-edu"/></svg><b>Pilar Pendidikan</b><small>Mencerahkan Masa Depan dalam Membangun Negeri</small></a></li>
-      <li><a class="pick" href="donasi.html?infak=Infak%20Pilar%20Kesehatan"><svg class="icon"><use href="#c-health"/></svg><b>Pilar Kesehatan</b><small>Sehat Bersama Lazismu</small></a></li>
+      <li class="feat"><a class="pick" href="donasi.html?infak=Awali%20Harimu%20Dengan%20Sedekah%20Subuh"><img class="pick-ic" src="assets/zakat-svg-icons/infak/sedekah-subuh.svg" alt="" width="44" height="44"><b>Awali Harimu Dengan Sedekah Subuh</b><small>Satu kebaikan sebelum hari dimulai.</small></a></li>
+      <li><a class="pick" href="donasi.html?infak=Infak%20Pilar%20Lingkungan"><img class="pick-ic" src="assets/zakat-svg-icons/infak/lingkungan.svg" alt="" width="44" height="44"><b>Pilar Lingkungan</b><small>Menjaga Bumi</small></a></li>
+      <li><a class="pick" href="donasi.html?infak=Infak%20Pilar%20Kemanusiaan"><img class="pick-ic" src="assets/zakat-svg-icons/infak/kemanusiaan.svg" alt="" width="44" height="44"><b>Pilar Kemanusiaan</b><small>Sahabat Kemanusiaan</small></a></li>
+      <li><a class="pick" href="donasi.html?infak=Infak%20Pilar%20Sosial%20Dakwah"><img class="pick-ic" src="assets/zakat-svg-icons/infak/sosial-dakwah.svg" alt="" width="44" height="44"><b>Pilar Sosial Dakwah</b><small>Membangun Masyarakat yang Berkualitas</small></a></li>
+      <li><a class="pick" href="donasi.html?infak=Infak%20Pilar%20Ekonomi"><img class="pick-ic" src="assets/zakat-svg-icons/infak/ekonomi.svg" alt="" width="44" height="44"><b>Pilar Ekonomi</b><small>Membangun Ekonomi</small></a></li>
+      <li><a class="pick" href="donasi.html?infak=Infak%20Pilar%20Pendidikan"><img class="pick-ic" src="assets/zakat-svg-icons/infak/pendidikan.svg" alt="" width="44" height="44"><b>Pilar Pendidikan</b><small>Mencerahkan Masa Depan dalam Membangun Negeri</small></a></li>
+      <li><a class="pick" href="donasi.html?infak=Infak%20Pilar%20Kesehatan"><img class="pick-ic" src="assets/zakat-svg-icons/infak/kesehatan.svg" alt="" width="44" height="44"><b>Pilar Kesehatan</b><small>Sehat Bersama Lazismu</small></a></li>
     </ul>
   </section>
 
@@ -358,10 +356,10 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     <div class="container">
       <h2 id="h-imp">Dampak Infak Anda</h2>
       <dl class="nums">
-        <div><dt>Donatur Berinfak</dt><dd>123.633</dd></div>
-        <div class="wide"><dt>Total Infak Terkumpul</dt><dd>Rp 10.208.882.300</dd></div>
-        <div><dt>Program Infak</dt><dd>7</dd></div>
-        <div><dt>Penyaluran Terselesaikan</dt><dd>1</dd></div>
+        <div><dt><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-users"></use></svg></span>Donatur Berinfak</dt><dd>123.633</dd></div>
+        <div class="wide"><dt><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-coins"></use></svg></span>Total Infak Terkumpul</dt><dd>Rp 10.208.882.300</dd></div>
+        <div><dt><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-grid"></use></svg></span>Program Infak</dt><dd>7</dd></div>
+        <div><dt><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-done"></use></svg></span>Penyaluran Terselesaikan</dt><dd>1</dd></div>
       </dl>
     </div>
   </section>
