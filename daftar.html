@@ -156,9 +156,9 @@ main{padding:36px 0 56px}
 const $=id=>document.getElementById(id);
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)};
 
-// Bawa kembali nominal, metode & jenis zakat yang sudah dipilih di form donasi
+// Bawa kembali nominal, metode, jenis zakat & peruntukan infak yang sudah dipilih di form donasi
 const src=new URLSearchParams(location.search),keep=new URLSearchParams();
-['nominal','metode','zakat'].forEach(k=>{if(src.get(k))keep.set(k,src.get(k))});
+['nominal','metode','zakat','infak'].forEach(k=>{if(src.get(k))keep.set(k,src.get(k))});
 const backTo=extra=>{const p=new URLSearchParams(keep);if(extra)p.set(extra,'1');const q=p.toString();return'donasi.html'+(q?'?'+q:'')};
 document.querySelectorAll('.js-back').forEach(a=>a.href=backTo());
 

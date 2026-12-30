@@ -427,12 +427,12 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
     if(id==='f-decl'){$('f-decl').classList.toggle('invalid',bad);$('e-decl').style.display=bad?'flex':''}else $(id).classList.toggle('invalid',bad);
     if(bad&&!first)first=id}
   if(first){const el=$(first);el.scrollIntoView({behavior:'smooth',block:'center'});(el.querySelector('input,button')||el).focus({preventScroll:true});toast('Lengkapi data yang ditandai');return}
-  const data={program:zakat||'aiman-aisha',nominal:amount(),metode:document.querySelector('[name=pay]:checked').value,nama:$('name').value.trim(),hambaAllah:$('anon').checked,hp:'62'+$('phone').value.replace(/\D/g,''),email:$('email').value.trim(),doa:$('doa').value.trim()};
+  const data={program:zakat||infak||'aiman-aisha',nominal:amount(),metode:document.querySelector('[name=pay]:checked').value,nama:$('name').value.trim(),hambaAllah:$('anon').checked,hp:'62'+$('phone').value.replace(/\D/g,''),email:$('email').value.trim(),doa:$('doa').value.trim()};
   console.log('Data donasi',data);
   // TODO: kirim ke backend / payment gateway. Demo: langsung ke halaman Donasi Berhasil
   const now=new Date(),pad=n=>String(n).padStart(2,'0');
   const inv=`INV-${String(now.getFullYear()).slice(2)}${pad(now.getMonth()+1)}${pad(now.getDate())}${String(now.getTime()).slice(-8)}`;
-  location.href='berhasil.html?'+new URLSearchParams({nominal:data.nominal,inv,nama:data.hambaAllah?'Hamba Allah':data.nama,metode:data.metode,...(zakat&&{zakat})});
+  location.href='berhasil.html?'+new URLSearchParams({nominal:data.nominal,inv,nama:data.hambaAllah?'Hamba Allah':data.nama,metode:data.metode,...(zakat&&{zakat}),...(infak&&{infak})});
 });
 // Nominal dari halaman campaign (?nominal=50000)
 const qs=new URLSearchParams(location.search),q=+qs.get('nominal');if(q)setAmt(q);
@@ -442,6 +442,10 @@ const qm=qs.get('metode'),qi=qm&&[...document.querySelectorAll('[name=pay]')].fi
 const zakat=/^Zakat [\p{L} &()\-]{3,40}$/u.test(qs.get('zakat')||'')?qs.get('zakat'):'';
 if(zakat){const c=document.querySelector('.prog');c.querySelector('img').src='https://cdn.lazismu.org/8379/conversions/WebCard-Zakat-Maal-card.jpg';c.querySelector('small').textContent='Anda akan menunaikan:';c.querySelector('h1').textContent=zakat;
   const a=c.querySelector('a');a.href='zakat.html';a.textContent='Lihat detail zakat';document.querySelector('.back').href='zakat.html';document.title='Form Donasi — '+zakat+' · Lazismu'}
+// Peruntukan infak dari halaman infak.html (?infak=Infak Pilar Pendidikan)
+const infak=!zakat&&/^(Awali Harimu Dengan Sedekah Subuh|Infak Pilar (Lingkungan|Kemanusiaan|Sosial Dakwah|Ekonomi|Pendidikan|Kesehatan))$/.test(qs.get('infak')||'')?qs.get('infak'):'';
+if(infak){const c=document.querySelector('.prog'),a=c.querySelector('a');c.querySelector('img').src='https://cdn.lazismu.org/8375/conversions/WebCard-Infaq-Umum-card.jpg';c.querySelector('h1').textContent=infak;
+  a.href='infak.html#peruntukan';a.textContent='Ganti peruntukan';document.querySelector('.back').href='infak.html';document.title='Form Donasi — '+infak+' · Lazismu'}
 
 // Data dari halaman daftar.html (tersimpan selama tab ini terbuka)
 const store={get:k=>{try{return sessionStorage.getItem(k)}catch{return null}}};
@@ -455,7 +459,7 @@ if(akun){$('name').value=akun.nama;$('email').value=akun.email;$('phone').value=
   pop.querySelectorAll('button').forEach(b=>b.onclick=()=>pop.close());
   pop.addEventListener('click',e=>{if(e.target===pop)pop.close()});
   $('regLink').addEventListener('click',()=>{const p=new URLSearchParams(),m=document.querySelector('[name=pay]:checked');
-    if(amount())p.set('nominal',amount());if(m)p.set('metode',m.value);if(zakat)p.set('zakat',zakat);$('regLink').href='daftar.html'+(p.size?'?'+p:'')});
+    if(amount())p.set('nominal',amount());if(m)p.set('metode',m.value);if(zakat)p.set('zakat',zakat);if(infak)p.set('infak',infak);$('regLink').href='daftar.html'+(p.size?'?'+p:'')});
   if(akun)return;
   const img=pop.querySelector('img'),show=()=>setTimeout(()=>{if(document.body.classList.contains('pay-open'))return;pop.showModal()},700);
   img.complete?show():img.addEventListener('load',show,{once:true});

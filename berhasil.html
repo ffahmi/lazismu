@@ -209,14 +209,15 @@ const setAll=(s,v)=>document.querySelectorAll(s).forEach(e=>e.textContent=v);
 const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)};
 
-// Data dari halaman pembayaran (?nominal=&inv=&nama=&metode=&zakat=)
+// Data dari halaman pembayaran (?nominal=&inv=&nama=&metode=&zakat=&infak=)
 const P=new URLSearchParams(location.search);
 const nominal=+P.get('nominal')||10001;
 const inv=P.get('inv')||'INV-22031651323';
 const nama=P.get('nama')||'Hamba Allah';
 const METODE={'qris':'QRIS','va-bsi':'BSI Virtual Account','va-mandiri':'Mandiri Virtual Account','va-bni':'BNI Virtual Account','va-bri':'BRI Virtual Account','va-permata':'Permata Virtual Account','va-danamon':'Danamon Virtual Account'};
 const zakat=/^Zakat [\p{L} &()\-]{3,40}$/u.test(P.get('zakat')||'')?P.get('zakat'):'';
-setAll('.js-program',zakat||document.querySelector('.js-program').textContent);
+const infak=/^(Awali Harimu Dengan Sedekah Subuh|Infak Pilar (Lingkungan|Kemanusiaan|Sosial Dakwah|Ekonomi|Pendidikan|Kesehatan))$/.test(P.get('infak')||'')?P.get('infak'):'';
+setAll('.js-program',zakat||infak||document.querySelector('.js-program').textContent);
 setAll('.js-total',rp(nominal));
 $('inv').textContent=inv;setAll('.js-inv',inv);
 $('rName').textContent=nama;
@@ -235,7 +236,7 @@ $('copyInv').onclick=()=>navigator.clipboard?.writeText(inv).then(()=>toast('Nom
 $('dlBtn').onclick=()=>{document.title='Kwitansi-'+inv;print();document.title='Donasi Berhasil — Lazismu'};
 
 // Bagikan program
-const url=new URL(zakat?'zakat.html':'campaign.html',location.href).href;
+const url=new URL(zakat?'zakat.html':infak?'infak.html':'campaign.html',location.href).href;
 const text='Saya baru saja berdonasi untuk program "'+document.querySelector('.js-program').textContent+'" melalui LAZISMU. Yuk ikut bantu!';
 $('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
 $('shWa').href='https://wa.me/?text='+encodeURIComponent(text+' '+url);
