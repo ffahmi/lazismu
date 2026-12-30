@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs><linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFB34F"/><stop offset="1" stop-color="#F07816"/></linearGradient><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE2C4"/><stop offset="1" stop-color="#F6B77E"/></linearGradient><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE49A"/><stop offset="1" stop-color="#F6A52D"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78D77D"/><stop offset="1" stop-color="#39B96B"/></linearGradient></defs>
+<g transform="rotate(-9 120 70)"><rect x="54" y="28" width="132" height="92" rx="16" fill="url(#g)"/><circle cx="120" cy="62" r="17" fill="#E4F8E5"/></g>
+<rect x="66" y="52" width="140" height="80" rx="16" fill="#39A862"/>
+<rect x="24" y="82" width="202" height="146" rx="32" fill="url(#o)"/>
+<path d="M24 114c0-20 14-32 32-32h138c18 0 32 12 32 32v6H24Z" fill="url(#p)"/>
+<path d="M160 134h66c8 0 12 5 12 12v30c0 8-4 12-12 12h-66c-16 0-28-12-28-27s12-27 28-27Z" fill="#D95F0A"/>
+<circle cx="164" cy="161" r="12" fill="#FFFDF8"/>
+<circle cx="62" cy="194" r="37" fill="url(#c)" stroke="#FFFFFF" stroke-width="9"/>
+<circle cx="62" cy="194" r="20" fill="none" stroke="#E98719" stroke-width="7"/>
+</svg>
